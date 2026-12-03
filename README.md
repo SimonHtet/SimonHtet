@@ -9,7 +9,7 @@ Currently Manufacturing Systems Engineer at DairyPlus Co., Ltd. — self-taught 
 ## What I've Built
 
 ### 🏭 Smart Factory Platform
-Built in-house after a vendor MES was quoted at ฿3M+ — the purchase was never needed. Python event pipeline for 23 Tetra Pak filler machines across 3 dairy production plants; production-operations core delivered in 6 months against an 18-month vendor timeline.
+Built in-house after a vendor MES was quoted at ฿3M+ — the purchase was never needed. Python event pipeline for 28 filling machines from 3 manufacturers (23 Tetra Pak, 4 SIG, 1 Sidel PET) across 3 dairy production plants; production-operations core delivered in 6 months against an 18-month internal plan.
 
 - Eliminates SQL Server trigger race conditions that blocked PLC writes under concurrent load
 - Polls machine state at 1-second intervals, routes step transitions to event handlers with in-memory cooldowns
@@ -66,7 +66,7 @@ Property-management system for boutique hotels — Next.js 14, Supabase/Postgres
 
 | Repo | What it is |
 |------|------------|
-| 🏭 `smart-factory-platform` 🔒 | Flagship — Python event pipeline + SQL trigger engine + dbt + Power BI for 23 filler machines across 3 plants. Private (live employer system); architecture walkthrough on request |
+| 🏭 `smart-factory-platform` 🔒 | Flagship — Python event pipeline + SQL trigger engine + dbt + Power BI for 28 filling machines (Tetra Pak, SIG, Sidel) across 3 plants. Private (live employer system); architecture walkthrough on request |
 | 🤖 [`warehouse-dock-planner-demo`](https://github.com/SimonHtet/warehouse-dock-planner-demo) | **ML estimates, rules decide** — XGBoost dock-duration model → ONNX, running in-browser, feeding a rule-based dock assigner · [live demo](https://simonhtet.github.io/warehouse-dock-planner-demo/) |
 | 🚁 [`isaac-drone-follow`](https://github.com/SimonHtet/isaac-drone-follow) | Reinforcement learning in **NVIDIA Isaac Lab 3.0** — quadrotor learns to follow a walking person via direct thrust control (PPO, 1,024 parallel envs, 0.22 m follow error) |
 | 🏨 [`staywise`](https://github.com/SimonHtet/staywise) | Staywise — hotel PMS SaaS. Next.js 14, Prisma, Supabase/Postgres, NextAuth, Vercel |
@@ -95,8 +95,8 @@ DevOps            Vercel · Git · GitHub
 
 ## Currently
 
-- 📍 Bangkok, Thailand
-- 🎯 Looking for Data Engineering / MES / Manufacturing IT roles in Bangkok
+- 📍 Bangkok, Thailand — open to relocation
+- 🎯 Looking for Manufacturing Automation / Controls Integration, MES / Manufacturing IT and Data Engineering roles — in Bangkok or abroad
 - 🌱 Building Python and cloud skills alongside production work
 - 🤖 Learning robotics simulation and reinforcement learning with NVIDIA Isaac Lab
 - 📚 Expanding skills in pipeline orchestration, cloud platforms, and scalable data architecture
@@ -116,4 +116,4 @@ Things production systems taught me that tutorials didn't:
 
 ---
 
-*Open to opportunities at manufacturing, FMCG, and tech companies in Bangkok.*
+*Open to opportunities at manufacturing, automotive, FMCG, and tech companies — in Bangkok or abroad (open to relocation).*
