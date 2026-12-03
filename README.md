@@ -33,6 +33,18 @@ An XGBoost dock-duration model exported to **ONNX and running entirely in the br
 
 → [Live demo](https://simonhtet.github.io/warehouse-dock-planner-demo/) · [Repo](https://github.com/SimonHtet/warehouse-dock-planner-demo) · synthetic data only
 
+### 🚁 Drone Follow Person — Reinforcement learning in NVIDIA Isaac Lab
+A custom **Isaac Lab 3.0 / Isaac Sim 6.2** task where a quadrotor learns from scratch to follow a walking person, holding a point 1.5 m behind and 2 m above them while facing them. The policy drives the **four propeller thrusts directly** (no position controller underneath), so it has to learn stabilization, tracking and heading control together.
+
+<img src="https://raw.githubusercontent.com/SimonHtet/isaac-drone-follow/main/docs/demo.gif" width="480" alt="Trained drone policy following a walking person in Isaac Sim">
+
+- **Environment design**: simulated walker with random speed, turns and stops; body-frame observations with sensor noise; randomized resets (tilt, velocity, position) so the policy learns recovery, not just hover
+- **Reward shaping**: coarse + fine distance kernels (gradient from far away, precision up close), velocity matching, heading-to-person, smoothness penalties, crash penalty
+- **Result**: PPO (rsl_rl) on **1,024 parallel environments** — follow error **2.53 m → 0.22 m** in 500 iterations (~19 min on one RTX 5070), full 20 s episodes with no crashes
+- Packaged as a pip-installable Isaac Lab extension (`isaaclab.tasks` entry point) — no changes to the Isaac Lab source tree
+
+→ [Repo](https://github.com/SimonHtet/isaac-drone-follow) · trained checkpoint and training curves included
+
 ### 🤖 Jarvis for the Factory Floor — GenAI over production data (Databricks)
 Hackathon build (*Build Intelligent Apps on Databricks*, APJ): a conversational plant assistant over real dairy production data — ask "which machine had the most downtime last week?" in plain language, no SQL needed. Built entirely with native Databricks tools, end to end in under a week.
 
@@ -56,6 +68,7 @@ Property-management system for boutique hotels — Next.js 14, Supabase/Postgres
 |------|------------|
 | 🏭 `smart-factory-platform` 🔒 | Flagship — Python event pipeline + SQL trigger engine + dbt + Power BI for 23 filler machines across 3 plants. Private (live employer system); architecture walkthrough on request |
 | 🤖 [`warehouse-dock-planner-demo`](https://github.com/SimonHtet/warehouse-dock-planner-demo) | **ML estimates, rules decide** — XGBoost dock-duration model → ONNX, running in-browser, feeding a rule-based dock assigner · [live demo](https://simonhtet.github.io/warehouse-dock-planner-demo/) |
+| 🚁 [`isaac-drone-follow`](https://github.com/SimonHtet/isaac-drone-follow) | Reinforcement learning in **NVIDIA Isaac Lab 3.0** — quadrotor learns to follow a walking person via direct thrust control (PPO, 1,024 parallel envs, 0.22 m follow error) |
 | 🏨 [`staywise`](https://github.com/SimonHtet/staywise) | Staywise — hotel PMS SaaS. Next.js 14, Prisma, Supabase/Postgres, NextAuth, Vercel |
 | 🚛 `fleet-planning` 🔒 | Continuous dock-timeline planner — SAP + WMS → auto dock assignment across 16 docks with variable durations and carton caps. Private (employer system) |
 | 🥛 `UHT-Work` 🔒 | Offline-first app migration prototype for UHT filling operations. Private (employer system) |
@@ -74,6 +87,7 @@ Frontend          Next.js · React · TypeScript · JavaScript · Tailwind
 Low-Code          Budibase (16+ apps, 100+ daily active users)
 ML & Analytics    Power BI · DAX · scikit-learn · XGBoost · ONNX · pandas
 Integration       PLC · WMS · SAP · REST APIs
+Robotics & Sim    NVIDIA Isaac Sim 6.2 · Isaac Lab 3.0 · PyTorch · reinforcement learning (PPO / rsl_rl)
 DevOps            Vercel · Git · GitHub
 ```
 
@@ -84,6 +98,7 @@ DevOps            Vercel · Git · GitHub
 - 📍 Bangkok, Thailand
 - 🎯 Looking for Data Engineering / MES / Manufacturing IT roles in Bangkok
 - 🌱 Building Python and cloud skills alongside production work
+- 🤖 Learning robotics simulation and reinforcement learning with NVIDIA Isaac Lab
 - 📚 Expanding skills in pipeline orchestration, cloud platforms, and scalable data architecture
 
 ---
